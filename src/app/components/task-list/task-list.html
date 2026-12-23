@@ -1,0 +1,29 @@
+<section class="list">
+    <h2>Tasks</h2>
+
+    @if (tasks().length > 0 && doneCount() === tasks().length) {
+        <p class="banner">Everything is done. Nice work!</p>
+    } @else {
+        <p class="summary">{{ doneCount() }} of {{ tasks().length }} done</p>
+    }
+
+    <div class="filters">
+        @for (f of filters; track f) {
+            <button type="button" [class.active]="f === filter()" (click)="setFilter(f)">
+                {{ f }}
+            </button>
+        }
+    </div>
+
+    <div class="cards">
+        @for (task of visibleTasks(); track task.id) {
+            <app-task-card
+                [task]="task"
+                (toggled)="toggle($event)"
+                (removed)="remove($event)"
+            />
+        } @empty {
+            <p class="empty">No tasks match this filter.</p>
+        }
+    </div>
+</section>

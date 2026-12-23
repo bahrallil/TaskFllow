@@ -1,0 +1,38 @@
+<article
+    class="card"
+    [ngClass]="{ done: task().status === 'done', urgent: task().priority === 'high' }"
+>
+    <header>
+        <h3>{{ task().title }}</h3>
+        <span class="badge" [class]="task().priority">{{ task().priority }}</span>
+    </header>
+
+    <p class="description">{{ task().description }}</p>
+
+    <footer>
+        <div class="meta">
+            <small>Due: {{ task().dueDate }}</small>
+
+            @switch (task().status) {
+                @case ('todo') {
+                    <span class="pill">To do</span>
+                }
+                @case ('doing') {
+                    <span class="pill doing">In progress</span>
+                }
+                @default {
+                    <span class="pill done">Done</span>
+                }
+            }
+        </div>
+
+        <div class="actions">
+            <button type="button" data-test="toggle" (click)="onToggle()">
+                {{ task().status === 'done' ? 'Reopen' : 'Complete' }}
+            </button>
+            <button type="button" data-test="delete" class="danger" (click)="onRemove()">
+                Delete
+            </button>
+        </div>
+    </footer>
+</article>
